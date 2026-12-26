@@ -1,0 +1,175 @@
+/* River: cold water, long lines, one flash of safety yellow, and loose threads finding their direction behind the text. */
+@import url("https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400;1,7..72,700&display=swap");
+
+body[data-md-color-primary="river"] {
+  --bg: #edf2f1;
+  --ink: #17302f;
+  --link: #0f5f66;
+  --on-link: #ffffff;
+  --flash: #ffd400;
+  --code-bg: #dde7e5;
+  --focus: #0f5f66;
+  --syn-string: #7a4300;
+  --syn-number: #8c2f39;
+  --syn-function: #2b4f9e;
+  --line: #9dbab7;
+  --mark: #5f8b89;
+
+  /* Zensical variables */
+  --md-default-bg-color: var(--bg);
+  --md-default-bg-color--light: color-mix(in srgb, var(--bg) 88%, transparent);
+  --md-default-bg-color--lighter: color-mix(in srgb, var(--bg) 40%, transparent);
+  --md-default-bg-color--lightest: color-mix(in srgb, var(--bg) 12%, transparent);
+  --md-default-fg-color: var(--ink);
+  --md-default-fg-color--light: color-mix(in srgb, var(--ink) 78%, var(--bg));
+  --md-default-fg-color--lighter: color-mix(in srgb, var(--ink) 34%, transparent);
+  --md-default-fg-color--lightest: color-mix(in srgb, var(--ink) 9%, transparent);
+  --md-primary-fg-color: var(--link);
+  --md-primary-fg-color--light: var(--link);
+  --md-primary-fg-color--dark: var(--link);
+  --md-primary-bg-color: var(--on-link);
+  --md-primary-bg-color--light: var(--on-link);
+  --md-accent-fg-color: var(--link);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--link) 14%, transparent);
+  --md-accent-bg-color: var(--on-link);
+  --md-accent-bg-color--light: var(--on-link);
+  --md-typeset-a-color: var(--link);
+  --md-typeset-table-color: var(--md-default-fg-color--lighter);
+  --md-typeset-table-color--light: var(--md-default-fg-color--lightest);
+  --md-code-bg-color: var(--code-bg);
+  --md-code-bg-color--light: color-mix(in srgb, var(--code-bg) 80%, transparent);
+  --md-code-bg-color--lighter: color-mix(in srgb, var(--code-bg) 60%, transparent);
+  --md-code-fg-color: var(--ink);
+  --md-code-hl-color: var(--link);
+  --md-code-hl-color--light: color-mix(in srgb, var(--link) 14%, transparent);
+  --md-code-hl-keyword-color: var(--link);
+  --md-code-hl-special-color: var(--link);
+  --md-code-hl-string-color: var(--syn-string);
+  --md-code-hl-number-color: var(--syn-number);
+  --md-code-hl-constant-color: var(--syn-number);
+  --md-code-hl-function-color: var(--syn-function);
+  --md-code-hl-name-color: var(--ink);
+  --md-code-hl-variable-color: var(--ink);
+  --md-code-hl-operator-color: var(--md-default-fg-color--light);
+  --md-code-hl-punctuation-color: var(--md-default-fg-color--light);
+  --md-code-hl-comment-color: var(--md-default-fg-color--light);
+  --md-code-hl-generic-color: var(--md-default-fg-color--light);
+
+  --md-text-font: "Literata";
+  --md-code-font: "IBM Plex Mono";
+  --md-text-font-family: "Literata", Georgia, serif;
+  --md-code-font-family: "IBM Plex Mono", ui-monospace, monospace;
+  --display: "Albert Sans", system-ui, sans-serif;
+}
+
+body[data-md-color-scheme="slate"][data-md-color-primary="river"] {
+  --bg: #0e1f22;
+  --ink: #dce8e6;
+  --link: #7ccacc;
+  --on-link: #0e1f22;
+  --code-bg: #172d31;
+  --focus: #ffd400;
+  --syn-string: #f0cf7a;
+  --syn-number: #f2a7a0;
+  --syn-function: #a9c4ff;
+  --line: #33595f;
+  --mark: #5d8f93;
+}
+
+body[data-md-color-primary="river"] {
+  a:focus-visible, button:focus-visible, label:focus-visible, summary:focus-visible, .focus-visible {
+    outline: .12rem solid var(--focus);
+    outline-offset: .1rem;
+  }
+  .md-typeset .md-button:focus-visible { outline-offset: .2rem; }
+
+  .md-header { box-shadow: none; }
+  .md-header, .md-nav, .md-search__button, .md-path, .md-footer, .md-top { font-family: var(--display); }
+  .md-header__title { font-weight: 600; letter-spacing: .01em; }
+  .md-search__button { border-radius: 1rem; }
+
+  /* Headings: medium weight, plenty of room */
+  .md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4 {
+    font-family: var(--display);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .md-typeset h1 {
+    margin: .6rem 0 1.2em;
+    font-size: clamp(1.9rem, 1.4rem + 2vw, 2.7rem);
+    line-height: 1.12;
+    letter-spacing: -.015em;
+  }
+  .md-typeset h2 { margin-top: 2.6em; font-size: 1.55em; line-height: 1.25; letter-spacing: -.005em; }
+  .md-typeset h3 { margin-top: 2em; font-size: 1.2em; font-weight: 600; letter-spacing: 0; }
+
+  /* Reading text */
+  .md-content__inner { font-size: .85rem; line-height: 1.85; letter-spacing: 0; }
+  .md-typeset p, .md-typeset ul, .md-typeset ol, .md-typeset blockquote { max-width: 34em; }
+  .md-typeset a:not(.headerlink, .md-button) { text-decoration-thickness: .06em; text-underline-offset: .22em; }
+  .md-typeset a:not(.headerlink, .md-button):hover {
+    color: #17302f;
+    background: var(--flash);
+    text-decoration-color: transparent;
+  }
+  .md-typeset mark { color: #17302f; background: var(--flash); }
+  .md-typeset blockquote { padding-left: 1.6em; font-style: italic; color: var(--ink); border: 0; }
+  .md-typeset code { font-size: .82em; }
+  .md-typeset pre > code { font-size: .8em; line-height: 1.65; border-radius: .7rem; }
+  .md-typeset .task-list-control [type="checkbox"]:checked + .task-list-indicator::before { background-color: var(--link); }
+  .md-typeset hr { width: 4rem; margin: 2.4rem auto; border-bottom: .1rem solid var(--mark); }
+
+  /* Blocks */
+  .md-typeset .admonition, .md-typeset details {
+    font-size: .74rem;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--code-bg) 70%, transparent);
+    border-radius: .7rem;
+  }
+  .md-typeset .admonition-title, .md-typeset summary { font-family: var(--display); font-weight: 600; }
+  .md-typeset .admonition-title::before, .md-typeset summary::before { background-color: var(--link); }
+  .md-typeset details > summary::after { color: var(--link); }
+  .md-typeset :is(.warning, .danger) > :is(.admonition-title, summary) { width: fit-content; padding-block: .15rem; padding-left: 1.7rem; color: #17302f; background: var(--flash); border-radius: .3rem; }
+  .md-typeset :is(.warning, .danger) > :is(.admonition-title, summary)::before { top: .3rem; left: .4rem; background-color: #17302f; }
+  .md-typeset table:not([class]) { font-family: var(--display); font-size: .72rem; border-width: .05rem 0; border-radius: 0; background: none; }
+  .md-typeset table:not([class]) th { font-weight: 600; }
+  .md-typeset .tabbed-labels { font-family: var(--display); }
+  .md-typeset .md-button { font-family: var(--display); font-weight: 600; color: var(--ink); }
+  .md-typeset .md-button--primary { color: #17302f; background: var(--flash); }
+
+  /* Navigation and footer */
+  .md-sidebar--secondary .md-nav__title { position: static; background: none; box-shadow: none; }
+  .md-nav__link { border-radius: 1rem; }
+  .md-sidebar--primary .md-nav__link--active { font-weight: 600; color: #17302f; background: var(--flash); }
+  .md-footer { background: none; }
+  .md-footer__title { font-size: .95rem; font-weight: 500; }
+}
+
+/* ---------- Veil, the picture behind the text ----------
+   Drawn by scripts/drift_graphics.py. Always shown whole and pinned to the window. It stretches across the page
+   columns, from the navigation to the table of contents. The footer is see-through, so nothing slices it. */
+body[data-md-color-primary="river"] {
+  --picture: url("../../assets/graphics/veil-light.svg");
+  --upright: url("../../assets/graphics/veil-upright-light.svg");
+  .md-main::before {
+    position: fixed;
+    inset: 3.2rem max(0px, (100% - 61rem) / 2 - 1.5rem) .8rem;
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+    background: var(--picture) 0 0 / 100% 100% no-repeat;
+  }
+  .md-footer, .md-footer-meta { background: none; border: 0; }
+  @media (min-width: 76.25em) {
+    .md-footer__inner, .md-footer-meta__inner { padding-inline: 12.5rem; }
+  }
+}
+body[data-md-color-scheme="slate"][data-md-color-primary="river"] {
+  --picture: url("../../assets/graphics/veil-dark.svg");
+  --upright: url("../../assets/graphics/veil-upright-dark.svg");
+}
+
+/* Phones and upright tablets */
+@media (max-width: 76.2344em) and (orientation: portrait) {
+  body[data-md-color-primary="river"] .md-main::before { background-image: var(--upright); }
+}

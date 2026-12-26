@@ -15,7 +15,7 @@ nav = [
   { "Markdown in 5min" = "markdown.md" },
 ]
 
-# extra_css = ["stylesheets/extra.css"]
+extra_css = ["stylesheets/themes/river.css"]
 # extra_javascript = ["javascripts/extra.js"]
 
 [project.theme]
@@ -23,6 +23,8 @@ nav = [
 # custom_dir = "overrides"
 # favicon = "images/favicon.png"
 language = "en"
+# The theme stylesheet loads its own fonts
+font = false
 features = [
   "announce.dismiss",
   # "content.action.edit",
@@ -63,18 +65,21 @@ features = [
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme)"
+primary = "river"
 toggle.icon = "lucide/sun-moon"
 toggle.name = "Switch to light mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
+primary = "river"
 toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
+primary = "river"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"
 
