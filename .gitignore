@@ -1,0 +1,19 @@
+# Zensical build output and cache
+/site/
+/.cache/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
