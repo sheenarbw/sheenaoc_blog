@@ -84,7 +84,7 @@ body[data-md-color-primary="river"] {
   .md-typeset .md-button:focus-visible { outline-offset: .2rem; }
 
   .md-header { box-shadow: none; }
-  .md-header, .md-nav, .md-search__button, .md-path, .md-footer, .md-top { font-family: var(--display); }
+  .md-header, .md-nav, .md-search__button, .md-sidebar-button, .md-path, .md-footer, .md-top { font-family: var(--display); }
   .md-header__title { font-weight: 600; letter-spacing: .01em; }
   .md-search__button { border-radius: 1rem; }
 
@@ -136,6 +136,59 @@ body[data-md-color-primary="river"] {
   .md-typeset .tabbed-labels { font-family: var(--display); }
   .md-typeset .md-button { font-family: var(--display); font-weight: 600; color: var(--ink); }
   .md-typeset .md-button--primary { color: #17302f; background: var(--flash); }
+
+  /* Articles */
+  .md-typeset .lead { font-size: 1.12em; font-style: italic; color: var(--md-default-fg-color--light); }
+  .md-typeset .md-tag { font-family: var(--display); font-weight: 500; color: var(--ink); text-decoration: none; background: var(--bg); border: .05rem solid var(--mark); }
+  .md-post--excerpt .md-tags { margin: .8rem 0 0; padding: 0; }
+  .md-typeset .md-tag[aria-current] { color: #17302f; background: var(--flash); border-color: var(--flash); }
+  .tag-status { max-width: 34em; margin-bottom: 1.6rem; font-family: var(--display); }
+  .tag-status a { margin-left: .5em; }
+  .tag-index { margin: 0; padding: 0 .6rem; list-style: none; }
+  .tag-index a { display: flex; gap: .6rem; justify-content: space-between; padding: .25rem .6rem; font-size: .7rem; line-height: 1.4; border-radius: 1rem; }
+  .tag-index a:hover { color: var(--link); }
+  .tag-index a[aria-current] { font-weight: 600; color: #17302f; background: var(--flash); }
+  .tag-index__count { font-variant-numeric: tabular-nums; }
+  .md-typeset .video { max-width: 34em; aspect-ratio: 16 / 9; margin: 1.6em 0; }
+  .md-typeset .video iframe { width: 100%; height: 100%; border: 0; border-radius: .7rem; }
+  .md-typeset .post-embed iframe { width: min(100%, 504px); height: 966px; border: 0; border-radius: .7rem; }
+
+  /* Mermaid diagrams */
+  --md-mermaid-font-family: var(--display);
+  --md-mermaid-edge-color: var(--link);
+  --md-mermaid-node-bg-color: var(--code-bg);
+  --md-mermaid-node-fg-color: var(--link);
+  --md-mermaid-label-fg-color: var(--ink);
+  --md-mermaid-sequence-actor-bg-color: var(--code-bg);
+  --md-mermaid-sequence-actor-border-color: var(--link);
+  --md-mermaid-sequence-actor-line-color: var(--mark);
+  --md-mermaid-sequence-message-fg-color: var(--ink);
+  --md-mermaid-sequence-message-line-color: var(--link);
+  --md-mermaid-sequence-note-bg-color: var(--code-bg);
+  --md-mermaid-sequence-note-fg-color: var(--ink);
+  --md-mermaid-sequence-note-border-color: transparent;
+  .md-typeset .mermaid { margin: 1.6em 0; }
+  .md-typeset .wide-diagram { overflow-x: auto; }
+  .md-typeset .wide-diagram .mermaid { min-width: 34rem; }
+
+  /* Drawn diagrams: inline SVG inside <figure class="drawing"> */
+  .md-typeset .drawing { width: 100%; margin: 1.6em 0; }
+  .drawing svg { display: block; width: 100%; height: auto; }
+  .drawing text { font: 500 15px var(--display); }
+  .drawing .strong { font-weight: 600; }
+  .drawing .area { fill: color-mix(in srgb, var(--link) 16%, var(--bg)); stroke: none; }
+  .drawing .area.fail { fill: color-mix(in srgb, var(--syn-number) 30%, var(--bg)); }
+  .drawing .curve, .drawing .range { stroke: var(--link); stroke-width: 2.5; stroke-linecap: round; }
+  .drawing .range.fail { stroke: var(--syn-number); }
+  .drawing text.pass { fill: var(--link); }
+  .drawing text.fail { fill: var(--syn-number); }
+  .drawing .axis { stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .drawing .cut, .drawing .dash { stroke: var(--mark); stroke-width: 1.5; stroke-dasharray: 5 5; }
+  .drawing circle.area { stroke: var(--link); stroke-width: 1.5; }
+  .drawing .block { fill: var(--code-bg); stroke: var(--link); stroke-width: 1.5; }
+  .drawing .group { stroke: var(--mark); stroke-width: 1.5; stroke-dasharray: 5 5; }
+  .drawing .slice, .drawing .top { fill: var(--flash); stroke: #17302f; stroke-width: 1.5; stroke-linejoin: round; }
+  .drawing text.on-top { fill: #17302f; }
 
   /* Navigation and footer */
   .md-sidebar--secondary .md-nav__title { position: static; background: none; box-shadow: none; }

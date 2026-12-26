@@ -1,8 +1,8 @@
 [project]
 site_url = "https://www.example.com/"
-site_name = "Documentation"
+site_name = "Sheena O'Connell"
 # site_description = "Your project description"
-# site_author = "Your name"
+site_author = "Sheena O'Connell"
 
 # copyright = "Copyright &copy; 2026 Your name"
 
@@ -11,16 +11,18 @@ site_name = "Documentation"
 # edit_uri = "edit/main/docs/"
 
 nav = [
-  { "Get started" = "index.md" },
-  { "Markdown in 5min" = "markdown.md" },
+  { "Home" = "index.md" },
+  { "Articles" = ["articles/index.md"] },
+  { "Projects" = "projects.md" },
+  { "Appearances" = "appearances.md" },
 ]
 
 extra_css = ["stylesheets/themes/river.css"]
-# extra_javascript = ["javascripts/extra.js"]
+extra_javascript = ["javascripts/article-tags.js"]
 
 [project.theme]
 # variant = "classic"
-# custom_dir = "overrides"
+custom_dir = "overrides"
 # favicon = "images/favicon.png"
 language = "en"
 # The theme stylesheet loads its own fonts
@@ -90,6 +92,23 @@ toggle.name = "Switch to system preference"
 # [[project.extra.social]]
 # icon = "fontawesome/brands/mastodon"
 # link = "https://fosstodon.org/@user"
+
+# Articles live in docs/articles/posts/. Each one needs a plain `date: 2026-12-26` in its front matter.
+# The feed ignores the `date: { created, updated }` form and uses the build time instead.
+[project.plugins.blog]
+blog_dir = "articles"
+# The address is the slug from the front matter. Ported articles keep the slug, and so the address, from the old site.
+post_url_format = "{slug}"
+# The tag filter on the articles page needs every article on one page
+pagination = false
+
+# Supplies the tags on each article. The tag index is in overrides/blog.html
+[project.plugins.tags]
+
+# Only articles go in the feed, at /feed_rss_created.xml
+[project.plugins.rss]
+match_path = "articles/posts/.*"
+date_from_meta = { as_creation = "date", as_update = "date" }
 
 [project.markdown_extensions]
 abbr = {}

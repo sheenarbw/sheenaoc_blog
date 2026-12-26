@@ -1,0 +1,60 @@
+{#- The theme's blog.html, plus a tag index in the right sidebar and a filter status line.
+    docs/javascripts/article-tags.js does the filtering. -#}
+{% extends "main.html" %}
+{% block site_nav %}
+  <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+    <div class="md-sidebar__scrollwrap">
+      <div class="md-sidebar__inner">
+        {% include "partials/nav.html" %}
+      </div>
+    </div>
+  </div>
+  {% set found = namespace(tags=[], index=[]) %}
+  {% for post in posts %}
+    {% set found.tags = found.tags + (post.meta.tags or []) %}
+  {% endfor %}
+  {% for tag in found.tags | unique | sort %}
+    {% set found.index = found.index + [{"name": tag, "count": found.tags | select("equalto", tag) | list | length}] %}
+  {% endfor %}
+  <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+    <div class="md-sidebar__scrollwrap">
+      {% if found.index %}
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+        <div class="md-sidebar-button__wrapper">
+          <label class="md-sidebar-button" for="__toc">Tags</label>
+        </div>
+        <div class="md-sidebar__inner">
+          <nav class="md-nav md-nav--secondary" aria-labelledby="tag-index-title">
+            <span class="md-nav__title" id="tag-index-title">Tags</span>
+            <ul class="tag-index">
+              {% for tag in found.index | sort(attribute="count", reverse=true) %}
+                <li>
+                  <a href="#tag:{{ tag.name | lower | replace(" ", "-") }}" data-tag-name="{{ tag.name | e }}">
+                    <span>{{ tag.name | e }}</span>
+                    <span class="tag-index__count">{{ tag.count }}</span>
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </nav>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    <div class="md-content__inner">
+      <header class="md-typeset">
+        <a id="__skip" tabindex="-1"></a>
+        {{ page.content }}
+      </header>
+      <div class="md-typeset" aria-live="polite">
+        <p class="tag-status" hidden><span></span> <a href="#">Show all</a></p>
+      </div>
+      {% for post in posts %}
+        {% include "partials/post.html" %}
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}
