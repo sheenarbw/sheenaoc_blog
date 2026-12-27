@@ -85,13 +85,31 @@ primary = "river"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"
 
-# [[project.extra.social]]
-# icon = "fontawesome/brands/github"
-# link = "https://github.com/user/repo"
+# Shown as icons in the footer of every page
+[[project.extra.social]]
+icon = "fontawesome/brands/mastodon"
+link = "https://fosstodon.org/@sheena"
+name = "Mastodon"
 
-# [[project.extra.social]]
-# icon = "fontawesome/brands/mastodon"
-# link = "https://fosstodon.org/@user"
+[[project.extra.social]]
+icon = "fontawesome/brands/bluesky"
+link = "https://bsky.app/profile/sheena-oconnell.bsky.social"
+name = "Bluesky"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/x-twitter"
+link = "https://x.com/sheena_oconnell"
+name = "X"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/sheenarbw"
+name = "GitHub"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/sheena-o-connell-0bb72527/"
+name = "LinkedIn"
 
 # Articles live in docs/articles/posts/. Each one needs a plain `date: 2026-12-26` in its front matter.
 # The feed ignores the `date: { created, updated }` form and uses the build time instead.
