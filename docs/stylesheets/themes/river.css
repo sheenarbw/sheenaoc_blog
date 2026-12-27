@@ -142,6 +142,10 @@ body[data-md-color-primary="river"] {
   .md-typeset .md-tag { font-family: var(--display); font-weight: 500; color: var(--ink); text-decoration: none; background: var(--bg); border: .05rem solid var(--mark); }
   .md-post--excerpt .md-tags { margin: .8rem 0 0; padding: 0; }
   .md-typeset .md-tag[aria-current] { color: #17302f; background: var(--flash); border-color: var(--flash); }
+  .articles-header { display: flex; align-items: center; margin-bottom: 2.4rem; }
+  .articles-header h1 { margin: 0; }
+  .md-typeset .rss-button { display: inline-flex; gap: .35em; align-items: center; padding: .3rem .7rem; font: 500 .7rem/1.4 var(--display); color: var(--ink); text-decoration: none; background: var(--bg); border: .05rem solid var(--mark); border-radius: 1rem; }
+  .rss-button svg { width: 1.2em; height: 1.2em; }
   .tag-status { max-width: 34em; margin-bottom: 1.6rem; font-family: var(--display); }
   .tag-status a { margin-left: .5em; }
   .tag-index { margin: 0; padding: 0 .6rem; list-style: none; }

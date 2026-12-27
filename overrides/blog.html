@@ -45,9 +45,13 @@
 {% block container %}
   <div class="md-content" data-md-component="content">
     <div class="md-content__inner">
-      <header class="md-typeset">
+      <header class="md-typeset articles-header">
         <a id="__skip" tabindex="-1"></a>
         {{ page.content }}
+        <a class="rss-button" href="{{ 'feed_rss_created.xml' | url }}" title="Subscribe by RSS">
+          {% include ".icons/lucide/rss.svg" %}
+          RSS
+        </a>
       </header>
       <div class="md-typeset" aria-live="polite">
         <p class="tag-status" hidden><span></span> <a href="#">Show all</a></p>
