@@ -13,8 +13,17 @@ site_author = "Sheena O'Connell"
 nav = [
   { "Home" = "index.md" },
   { "Articles" = ["articles/index.md"] },
-  { "Projects" = "projects.md" },
   { "Appearances" = "appearances.md" },
+  { "Projects" = [
+    "projects/index.md",
+    { "Prelude" = "projects/prelude.md" },
+    { "First Class" = "projects/first-class.md" },
+    { "Freedom LS" = "projects/freedom-ls.md" },
+    { "Guild of Educators" = "projects/guild-of-educators.md" },
+    { "Python Software Foundation" = "projects/python-software-foundation.md" },
+    { "Django Panel Framework" = "projects/django-panel-framework.md" },
+  ] },
+  { "Work with me" = "work-with-me.md" },
 ]
 
 extra_css = ["stylesheets/themes/river.css"]
@@ -46,7 +55,8 @@ features = [
   # "navigation.instant.progress",
   "navigation.path",
   # "navigation.prune",
-  "navigation.sections",
+  # Off, so that menu groups such as Projects open and close
+  # "navigation.sections",
   # "navigation.tabs",
   # "navigation.tabs.sticky",
   "navigation.top",

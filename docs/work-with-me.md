@@ -4,26 +4,13 @@ icon: lucide/handshake
 
 # Work with me
 
-I offer a number of different services through [Prelude](https://prelude.tech/):
+- [Prelude](projects/prelude.md): training, coaching and consulting for teams and education providers
+- [Freedom LS](projects/freedom-ls.md): a managed, customised learning platform
+- [First Class](projects/first-class.md): partnerships for training providers and drone operators
+- [Guild of Educators](projects/guild-of-educators.md): join or support the community
 
-- Consulting and hands-on support for tech education providers 
-- Teacher training and coaching 
-- Hands-on technical training 
+## How to reach me
 
-You might also be interested in supporting or joining the [Guild of Educators](https://guildofeducators.org/).
-
-The Guild is a community that works to support individual educators through:
-
-- skills transfer 
-- connection
-- opportunities 
-- resources 
-
-## How to reach me 
-
-You have a few options:
-
-- You can send me an email: sheena@prelude.tech 
-- Schedule a short call [here](https://cal.com/sheena-oconnell/explore) if you are interested in my services 
-
-You can also reach out to me on the socials.
+- Email me at [sheena@prelude.tech](mailto:sheena@prelude.tech)
+- [Schedule a short call](https://cal.com/sheena-oconnell/explore)
+- Find me on the socials, linked at the bottom of every page
